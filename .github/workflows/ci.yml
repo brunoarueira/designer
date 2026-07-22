@@ -19,7 +19,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run Clippy with Annotations
-        uses: clechasseur/rs-clippy-check@v6
+        uses: clechasseur/rs-clippy-check@v6.0.5
         with:
           args: --all-targets --all-features -- -D warnings
           # This fork works with forked PRs and doesn't strictly require a token for basic usage,
