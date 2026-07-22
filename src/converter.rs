@@ -41,7 +41,7 @@ fn rgb(color: &Color) -> Result<Vec<f32>, Error> {
 }
 
 pub fn rgb2hex(color: &Color) -> Result<String, Error> {
-    let rgb = rgb(&color)?;
+    let rgb = rgb(color)?;
     let mut value: Vec<f32> = vec![];
     let mut hex = String::from("#");
 

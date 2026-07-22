@@ -1,16 +1,16 @@
 #[macro_use]
 extern crate clap;
 
-use clap::{Arg, Command, ArgAction};
 use anyhow::Error;
+use clap::{Arg, ArgAction, Command};
 
 mod cli;
+mod converter;
 mod decoder;
 
 use cli::command_line_option::CommandLineOption;
 use decoder::Image;
 
-#[cfg(not(tarpaulin_include))]
 fn main() -> Result<(), Error> {
     let matches =
         Command::new(crate_name!())
@@ -67,5 +67,4 @@ fn main() -> Result<(), Error> {
 }
 
 #[cfg(test)]
-#[cfg(not(tarpaulin_include))]
 mod tests;

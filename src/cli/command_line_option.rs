@@ -1,5 +1,4 @@
-#[path = "../converter.rs"]
-mod converter;
+use crate::converter;
 
 use std::fs::File;
 use std::io::Write;
@@ -67,10 +66,7 @@ pub struct CommandLineOption<'a> {
 
 impl<'a> CommandLineOption<'a> {
     pub fn new(matches: &'a ArgMatches, image: &'a Image<'a>) -> Self {
-        CommandLineOption {
-            matches,
-            image,
-        }
+        CommandLineOption { matches, image }
     }
 
     fn dominant_color(&self, format: &str, mut writer: impl Write) {

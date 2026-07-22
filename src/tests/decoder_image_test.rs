@@ -1,10 +1,7 @@
-#[path = "test_helpers.rs"]
-mod test_helpers;
-
 use color_thief::Color;
 
+use super::test_helpers::fixture_path;
 use crate::decoder::Image;
-use test_helpers::fixture_path;
 
 #[test]
 fn test_color_palette_from_supplied_image() {

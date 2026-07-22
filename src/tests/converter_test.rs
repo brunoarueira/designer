@@ -1,5 +1,4 @@
-#[path = "../converter.rs"]
-mod converter;
+use crate::converter;
 
 use color_thief::Color;
 use converter::*;
