@@ -44,12 +44,7 @@ fn palette(matches: &ArgMatches, format: &str, image: &Image, mut writer: impl W
                     )
                     .expect("the palette could not be exported to the output file");
 
-                writeln!(
-                    writer,
-                    "File {} was successfully created!",
-                    &output_filename
-                )
-                .unwrap();
+                writeln!(writer, "File {} was successfully created!", output_filename).unwrap();
             }
         }
         None => {

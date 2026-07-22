@@ -1,4 +1,4 @@
-use color_thief::{Color, ColorFormat, get_palette};
+use color_thief::{get_palette, Color, ColorFormat};
 
 use std::path::Path;
 
@@ -35,10 +35,10 @@ impl<'a> Image<'a> {
             Err(error) => {
                 match error {
                     image::ImageError::IoError(_error) => {
-                        println!("Problem opening the file: {}", &self.path);
+                        println!("Problem opening the file: {}", self.path);
                     }
                     _ => {
-                        panic!("Unexpected error when opening the file: {}", &self.path)
+                        panic!("Unexpected error when opening the file: {}", self.path)
                     }
                 }
 
