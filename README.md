@@ -63,5 +63,4 @@ Other ideas surfaced while reading the code:
 
 - Handle more image color types instead of panicking on unsupported ones (`unreachable!()` in `decoder::image::find_color`) ([#27](https://github.com/brunoarueira/designer/issues/27)).
 - Replace the manual hex nibble mapping in `converter.rs` with `format!("{:02X}{:02X}{:02X}", r, g, b)` ([#28](https://github.com/brunoarueira/designer/issues/28)).
-- Add a `--palette-size` flag — the palette count and quality (`10, 10`) are currently hardcoded in `decoder::image` ([#29](https://github.com/brunoarueira/designer/issues/29)).
 - Support reading the logo from stdin or a URL, not just a local file path, for pipeline use without writing temp files ([#30](https://github.com/brunoarueira/designer/issues/30)).

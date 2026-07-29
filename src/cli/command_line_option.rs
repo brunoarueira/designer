@@ -17,7 +17,9 @@ fn color_format(format: &str, value: &Color) -> String {
 }
 
 fn palette(matches: &ArgMatches, format: &str, image: &Image, mut writer: impl Write) {
-    match image.palette() {
+    let palette_size = matches.get_one::<u8>("palette-size").copied();
+
+    match image.palette(palette_size) {
         Some(colors) => {
             let image_basename = image.file_basename();
 
@@ -65,7 +67,9 @@ impl<'a> CommandLineOption<'a> {
     }
 
     fn dominant_color(&self, format: &str, mut writer: impl Write) {
-        let dominant_color = self.image.dominant_color();
+        let palette_size = self.matches.get_one::<u8>("palette-size").copied();
+
+        let dominant_color = self.image.dominant_color(palette_size);
 
         writeln!(writer, "{}", color_format(format, &dominant_color)).unwrap();
     }

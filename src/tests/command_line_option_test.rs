@@ -16,6 +16,7 @@ fn test_color_palette_output_as_rgb_to_stdout() {
         .arg(Arg::new("brand-logo").short('b'))
         .arg(Arg::new("format").short('f'))
         .arg(Arg::new("palette").short('p').action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size").short('s'))
         .arg(Arg::new("output").short('o').default_value("terminal"))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "rgb", "-p"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
@@ -37,6 +38,7 @@ fn test_color_palette_output_as_hex_to_stdout() {
         .arg(Arg::new("brand-logo").short('b'))
         .arg(Arg::new("format").short('f'))
         .arg(Arg::new("palette").short('p').action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size").short('s'))
         .arg(Arg::new("output").short('o').default_value("terminal"))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "hex", "-p"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
@@ -62,6 +64,7 @@ fn test_dominant_color_as_rgb_to_stdout() {
                 .short('d')
                 .action(ArgAction::SetTrue),
         )
+        .arg(Arg::new("palette-size").short('s'))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "rgb", "-d"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
 
@@ -83,6 +86,7 @@ fn test_dominant_color_as_hex_to_stdout() {
                 .short('d')
                 .action(ArgAction::SetTrue),
         )
+        .arg(Arg::new("palette-size").short('s'))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "hex", "-d"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
 
@@ -100,6 +104,7 @@ fn test_color_palette_output_as_rgb_to_file() {
         .arg(Arg::new("brand-logo").short('b'))
         .arg(Arg::new("format").short('f'))
         .arg(Arg::new("palette").short('p').action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size").short('s'))
         .arg(Arg::new("output").short('o').default_value("file"))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "rgb", "-p"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
@@ -121,6 +126,7 @@ fn test_color_palette_output_as_hex_to_file() {
         .arg(Arg::new("brand-logo").short('b'))
         .arg(Arg::new("format").short('f'))
         .arg(Arg::new("palette").short('p').action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size").short('s'))
         .arg(Arg::new("output").short('o').default_value("file"))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "hex", "-p"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
@@ -142,6 +148,7 @@ fn test_color_palette_output_from_not_found_image_to_file() {
         .arg(Arg::new("brand-logo").short('b'))
         .arg(Arg::new("format").short('f'))
         .arg(Arg::new("palette").short('p').action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size").short('s'))
         .arg(Arg::new("output").short('o').default_value("file"))
         .get_matches_from(vec!["myprog", "-b", &path, "-f", "rgb", "-p", "-o", "file"]);
     let command_line_option = CommandLineOption::new(&matches, &image);
