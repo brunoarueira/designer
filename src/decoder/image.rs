@@ -2,11 +2,13 @@ use color_thief::{get_palette, Color, ColorFormat};
 
 use std::path::Path;
 
-fn find_color(t: image::ColorType) -> ColorFormat {
-    match t {
-        image::ColorType::Rgb8 => ColorFormat::Rgb,
-        image::ColorType::Rgba8 => ColorFormat::Rgba,
-        _ => unreachable!(),
+fn color_format(color_type: image::ColorType) -> Option<ColorFormat> {
+    match color_type {
+        image::ColorType::Rgb8 => Some(ColorFormat::Rgb),
+        image::ColorType::Rgba8 => Some(ColorFormat::Rgba),
+        image::ColorType::Bgr8 => Some(ColorFormat::Bgr),
+        image::ColorType::Bgra8 => Some(ColorFormat::Bgra),
+        _ => None,
     }
 }
 
@@ -31,8 +33,13 @@ impl<'a> Image<'a> {
 
         match image::open(self.resolved_path()) {
             Ok(image) => {
-                let color_type = find_color(image.color());
-                let colors = get_palette(&image.into_bytes(), color_type, 10, size).unwrap();
+                let format = color_format(image.color());
+                let bytes = match format {
+                    Some(_) => image.into_bytes(),
+                    None => image.to_rgba8().into_raw(),
+                };
+                let colors =
+                    get_palette(&bytes, format.unwrap_or(ColorFormat::Rgba), 10, size).unwrap();
 
                 Some(colors)
             }
