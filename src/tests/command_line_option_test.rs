@@ -1,4 +1,4 @@
-use std::fs::read_to_string;
+use std::fs::{read_to_string, remove_file};
 
 use super::test_helpers::fixture_path;
 
@@ -69,30 +69,50 @@ fn test_color_palette_output_as_rgb_to_file() {
     let mut result = Vec::new();
     let path = fixture_path("image-fixture-rgba.png");
     let image = Image::new(&path);
-    let matches = build_cli().get_matches_from(vec!["designer", "-b", &path, "-f", "rgb", "-p"]);
+    let matches = build_cli().get_matches_from(vec![
+        "designer", "-b", &path, "-f", "rgb", "-p", "-o", "file",
+    ]);
     let command_line_option = CommandLineOption::new(&matches, &image);
 
     command_line_option.handle(&mut result);
 
+    let output_filename = format!("{}.txt", image.file_basename());
+    let content = read_to_string(&output_filename).unwrap();
+    remove_file(&output_filename).unwrap();
+
     assert_eq!(
-        read_to_string(fixture_path("image-fixture-rgb.txt")).unwrap(),
-        "rgb(116,116,116),rgb(4,4,4),rgb(252,228,132),rgb(152,172,68),rgb(60,172,128),rgb(120,172,60),rgb(120,172,60),rgb(120,172,60),rgb(120,172,60)\n"
+        content,
+        "rgb(116,116,116),rgb(4,4,4),rgb(252,228,132),rgb(152,172,68),rgb(60,172,128),rgb(120,172,60),rgb(120,172,60),rgb(120,172,60),rgb(120,172,60)"
+    );
+    assert_eq!(
+        result,
+        format!("File {} was successfully created!\n", output_filename).into_bytes()
     );
 }
 
 #[test]
 fn test_color_palette_output_as_hex_to_file() {
     let mut result = Vec::new();
-    let path = fixture_path("image-fixture-rgba.png");
+    let path = fixture_path("image-fixture-rgb.png");
     let image = Image::new(&path);
-    let matches = build_cli().get_matches_from(vec!["designer", "-b", &path, "-f", "hex", "-p"]);
+    let matches = build_cli().get_matches_from(vec![
+        "designer", "-b", &path, "-f", "hex", "-p", "-o", "file",
+    ]);
     let command_line_option = CommandLineOption::new(&matches, &image);
 
     command_line_option.handle(&mut result);
 
+    let output_filename = format!("{}.txt", image.file_basename());
+    let content = read_to_string(&output_filename).unwrap();
+    remove_file(&output_filename).unwrap();
+
     assert_eq!(
-        read_to_string(fixture_path("image-fixture-hex.txt")).unwrap(),
-        "#747474,#040404,#FCE484,#98AC44,#3CAC80,#78AC3C,#78AC3C,#78AC3C,#78AC3C\n"
+        content,
+        "#444444,#6C6C6C,#7C7C7C,#040404,#9C9C9C,#D4D4D4,#F7F5DD,#DCDCDC,#FCEC84"
+    );
+    assert_eq!(
+        result,
+        format!("File {} was successfully created!\n", output_filename).into_bytes()
     );
 }
 

@@ -6,8 +6,6 @@ fn color_format(color_type: image::ColorType) -> Option<ColorFormat> {
     match color_type {
         image::ColorType::Rgb8 => Some(ColorFormat::Rgb),
         image::ColorType::Rgba8 => Some(ColorFormat::Rgba),
-        image::ColorType::Bgr8 => Some(ColorFormat::Bgr),
-        image::ColorType::Bgra8 => Some(ColorFormat::Bgra),
         _ => None,
     }
 }
