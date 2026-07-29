@@ -77,13 +77,13 @@ impl<'a> CommandLineOption<'a> {
     pub fn handle(&self, mut writer: impl Write) {
         let format = self.matches.get_one::<String>("format").unwrap();
 
-        let palette_value: bool = self.matches.try_contains_id("palette").is_ok();
+        let palette_value = self.matches.get_flag("palette");
 
         if palette_value {
             palette(self.matches, format, self.image, &mut writer);
         }
 
-        let dominant_color_value: bool = self.matches.try_contains_id("dominant-color").is_ok();
+        let dominant_color_value = self.matches.get_flag("dominant-color");
 
         if dominant_color_value {
             self.dominant_color(format, &mut writer);
