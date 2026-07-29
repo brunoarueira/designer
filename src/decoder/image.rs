@@ -16,6 +16,8 @@ pub struct Image<'a> {
 }
 
 impl<'a> Image<'a> {
+    const DEFAULT_PALETTE_SIZE: u8 = 10;
+
     pub fn new(path: &'a str) -> Self {
         Image { path }
     }
@@ -24,11 +26,13 @@ impl<'a> Image<'a> {
         Path::new(&self.path)
     }
 
-    pub fn palette(&self) -> Option<Vec<Color>> {
+    pub fn palette(&self, size: Option<u8>) -> Option<Vec<Color>> {
+        let size = size.unwrap_or(Self::DEFAULT_PALETTE_SIZE);
+
         match image::open(self.resolved_path()) {
             Ok(image) => {
                 let color_type = find_color(image.color());
-                let colors = get_palette(&image.into_bytes(), color_type, 10, 10).unwrap();
+                let colors = get_palette(&image.into_bytes(), color_type, 10, size).unwrap();
 
                 Some(colors)
             }
@@ -51,7 +55,7 @@ impl<'a> Image<'a> {
         self.resolved_path().file_stem().unwrap().to_str().unwrap()
     }
 
-    pub fn dominant_color(&self) -> Color {
-        self.palette().unwrap()[0]
+    pub fn dominant_color(&self, palette_size: Option<u8>) -> Color {
+        self.palette(palette_size).unwrap()[0]
     }
 }

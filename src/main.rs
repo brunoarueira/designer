@@ -53,6 +53,14 @@ fn main() -> Result<(), Error> {
             .conflicts_with("output")
             .num_args(0)
             .action(ArgAction::SetTrue))
+        .arg(Arg::new("palette-size")
+            .short('s')
+            .long("palette-size")
+            .help("Change the default palette size (current value is 10, minimum is 2)")
+            .default_value("10")
+            .value_parser(clap::value_parser!(u8).range(2..))
+            .required(false)
+            .num_args(1))
         .get_matches();
 
     let brand_logo_filename = matches.get_one::<String>("brand-logo").unwrap();

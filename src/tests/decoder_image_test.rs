@@ -9,7 +9,7 @@ fn test_color_palette_from_supplied_image() {
     let image = Image::new(&path);
 
     assert_eq!(
-        image.palette().unwrap(),
+        image.palette(None).unwrap(),
         vec![
             Color::new(116, 116, 116),
             Color::new(4, 4, 4),
@@ -28,7 +28,7 @@ fn test_color_palette_from_supplied_image() {
 fn test_must_return_an_empty_color_palette_on_not_found_image() {
     let image = Image::new("image2.png");
 
-    assert_eq!(image.palette(), None)
+    assert_eq!(image.palette(None), None)
 }
 
 #[test]
@@ -37,7 +37,7 @@ fn test_invalid_file_opening() {
     let path = fixture_path("image-fixture-corrupted.png");
     let image = Image::new(&path);
 
-    assert_eq!(image.palette(), None)
+    assert_eq!(image.palette(None), None)
 }
 
 #[test]
@@ -53,7 +53,7 @@ fn test_dominant_color_from_rgba_images() {
     let path = fixture_path("image-fixture-rgba.png");
     let image = Image::new(&path);
 
-    assert_eq!(image.dominant_color(), Color::new(116, 116, 116));
+    assert_eq!(image.dominant_color(None), Color::new(116, 116, 116));
 }
 
 #[test]
@@ -61,5 +61,5 @@ fn test_dominant_color_from_rgb_images() {
     let path = fixture_path("image-fixture-rgb.png");
     let image = Image::new(&path);
 
-    assert_eq!(image.dominant_color(), Color::new(68, 68, 68));
+    assert_eq!(image.dominant_color(None), Color::new(68, 68, 68));
 }
