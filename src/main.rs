@@ -69,9 +69,7 @@ fn main() -> Result<(), Error> {
 
     let image = Image::new(brand_logo_filename);
 
-    let command_line_option = CommandLineOption::new(&matches, &image);
-
-    command_line_option.handle(std::io::stdout());
+    CommandLineOption::new(&matches, &image).handle(std::io::stdout());
 
     Ok(())
 }
