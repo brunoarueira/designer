@@ -11,9 +11,8 @@ mod decoder;
 use cli::command_line_option::CommandLineOption;
 use decoder::Image;
 
-fn main() -> Result<(), Error> {
-    let matches =
-        Command::new(crate_name!())
+pub fn build_cli() -> Command {
+    Command::new(crate_name!())
         .version(crate_version!())
         .author(crate_authors!())
         .about(crate_description!())
@@ -61,7 +60,10 @@ fn main() -> Result<(), Error> {
             .value_parser(clap::value_parser!(u8).range(2..))
             .required(false)
             .num_args(1))
-        .get_matches();
+}
+
+fn main() -> Result<(), Error> {
+    let matches = build_cli().get_matches();
 
     let brand_logo_filename = matches.get_one::<String>("brand-logo").unwrap();
 
