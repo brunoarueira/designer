@@ -110,3 +110,37 @@ fn test_color_palette_output_from_not_found_image_to_file() {
 
     assert_eq!(result, b"The palette could not be extracted from image\n");
 }
+
+#[test]
+fn test_palette_size_output_using_default_size() {
+    let mut result = Vec::new();
+    let path = fixture_path("image-fixture-rgba.png");
+    let image = Image::new(&path);
+    let matches = build_cli().get_matches_from(vec!["designer", "-b", &path, "-f", "rgb", "-p"]);
+    let command_line_option = CommandLineOption::new(&matches, &image);
+
+    command_line_option.handle(&mut result);
+
+    assert_eq!(
+        result,
+        b"rgb(116,116,116)\nrgb(4,4,4)\nrgb(252,228,132)\nrgb(152,172,68)\nrgb(60,172,128)\nrgb(120,172,60)\nrgb(120,172,60)\nrgb(120,172,60)\nrgb(120,172,60)\n"
+    );
+}
+
+#[test]
+fn test_palette_size_output_using_custom_size() {
+    let mut result = Vec::new();
+    let path = fixture_path("image-fixture-rgba.png");
+    let image = Image::new(&path);
+    let matches = build_cli().get_matches_from(vec![
+        "designer", "-b", &path, "-f", "rgb", "-p", "-s", "2",
+    ]);
+    let command_line_option = CommandLineOption::new(&matches, &image);
+
+    command_line_option.handle(&mut result);
+
+    assert_eq!(
+        result,
+        b"rgb(116,116,116)\nrgb(4,4,4)\nrgb(252,228,132)\n"
+    );
+}
