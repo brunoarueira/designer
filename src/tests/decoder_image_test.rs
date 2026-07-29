@@ -63,3 +63,11 @@ fn test_dominant_color_from_rgb_images() {
 
     assert_eq!(image.dominant_color(None), Color::new(68, 68, 68));
 }
+
+#[test]
+fn test_palette_from_grayscale_images_does_not_panic() {
+    let path = fixture_path("image-fixture-gray.png");
+    let image = Image::new(&path);
+
+    assert!(image.palette(None).is_some());
+}
